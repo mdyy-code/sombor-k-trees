@@ -1,0 +1,717 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=26mm,right=26mm,top=26mm,bottom=25mm,headheight=14pt,headsep=11pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor}
+\definecolor{ink}{RGB}{23,52,76}
+\definecolor{quiet}{RGB}{68,82,99}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={The maximum Sombor coindex of k-trees and the minimum Sombor index of two-trees}]{hyperref}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2.3pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\makeatletter
+\def\ps@note{%
+  \def\@oddhead{\small\color{quiet}\itshape The maximum Sombor coindex of k-trees\hfil
+    \normalfont\small\color{quiet}27 December 2026}%
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{\hfil\small\color{quiet}\thepage\hfil}%
+  \let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{note}
+\newcommand{\heading}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\result}[1]{\par\medskip\noindent{\bfseries\color{ink}#1}\enspace}
+\newcommand{\finish}{\unskip\nobreak\hfill$\square$\par}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\CO}{\overline{\operatorname{SO}}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\rootm}{2^{-1/4}\sqrt M}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} The maximum Sombor coindex of k-trees\\[4pt]
+and the minimum Sombor index of two-trees\par}
+\medskip
+{\small\color{quiet} Research draft for independent review \quad$\cdot$\quad 27 December 2026}
+\end{center}
+\begin{abstract}
+Du, You, Liu and Huang proposed the same two-tree for the minimum
+Sombor index and the maximum Sombor coindex. We prove the proposed
+structural characterization for the index, with a corrected value.
+For the coindex we prove that the proposed graphs maximize exactly through order 17. At order 18 we give an optimal counterexample.
+For every fixed $k\ge1$ we determine the maximum coindex of $n$-vertex
+$k$-trees up to $O_k(n)$, including the sharp term of order $n^{3/2}$.
+A stability estimate describes the degrees of all graphs within $O(n)$
+of the optimum. For $p$-norms we identify a transition at $4.704<p_*<4.705$ beyond which a single excess degree scale ceases to be optimal.
+\end{abstract}
+
+\heading{Introduction}
+
+A $k$-tree starts with $K_{k+1}$ and grows by adding vertices whose
+earlier neighbors form a clique of size $k$. All graphs are finite
+and simple. We use unordered pairs of distinct vertices, and $d_u$ denotes
+the degree in $G$. The two indices are
+\[
+ \SO(G)=\sum_{uv\in E(G)}\sqrt{d_u^2+d_v^2},\qquad
+ \CO(G)=\sum_{uv\notin E(G)}\sqrt{d_u^2+d_v^2}.
+\]
+For two-trees Du, You, Liu and Huang \cite[Conjecture~3.1]{D}
+proposed the graphs in their Figures 3 and 4 for both remaining
+extrema. These are the squares $P_n^2$ of paths, joining vertices at
+distance one or two in the path. The alternating order along the two
+rows of their drawings gives the path order.
+
+\result{Theorem 1.}
+For fixed $k\ge1$ the maximum over $n$-vertex $k$-trees is
+\[
+ \boxed{\displaystyle
+  \max_G\CO(G)=(1+1/\sqrt2)kn^2-2^{3/4}(kn)^{3/2}+O_k(n).}
+\]
+Moreover, for any fixed $C\ge0$, suppose $G$ is within $Cn$ of the
+maximum. With $x_u=d_u-k$ and $H_+=\{u:x_u>0\}$,
+\[
+ |H_+|=2^{1/4}\sqrt{kn}+O_{k,C}(n^{1/4}),\qquad
+ \sum_{u\in H_+}\bigl(x_u-2^{-1/4}\sqrt{kn}\bigr)^2=O_{k,C}(n).
+\]
+For $k=2$ the maximum has leading coefficient $2+\sqrt2$, whereas
+$P_n^2$ has leading coefficient $2\sqrt2$. Section 2 gives a direct
+family of counterexamples and treats the minimum index exactly. Theorem~2A locates the first failure of the proposed maximum.
+
+\newpage
+\heading{Two-trees and the two proposed extrema}
+
+\result{An explicit family.}
+Let $t\ge20$ be an integer. Start with $P_{2t}^2$ and partition its
+vertices into $t$ consecutive pairs. For each pair attach $t$ new vertices,
+each adjacent just to that pair. This is a two-tree of order $n=t^2+2t$.
+The new vertices are independent and have degree two. Each misses
+$2t-2$ old vertices of degree at least $t+2$. Therefore
+\[
+ \CO(G)\ \ge\ \sqrt2\,t^2(t^2-1)+(2t-2)t^2(t+2)
+ > 2\sqrt2\, n^2 > \CO(P_n^2).
+\]
+Indeed the middle difference divided by $t^2$ is
+$(2-\sqrt2)t^2+(2-8\sqrt2)t-4-9\sqrt2$, positive and increasing
+from $t=20$. The last bound uses the maximum degree four of $P_n^2$.
+This disproves the proposed maximizing structure independently of the
+numerical expressions printed in \cite{D}.
+
+\result{Theorem 2.}
+For every two-tree $G$ of order $n\ge6$,
+\[
+ \SO(G)\ge(2n-11)4\sqrt2+2\sqrt{13}+4\sqrt5+20,
+\]
+with equality precisely for $G\cong P_n^2$.
+
+\noindent\emph{Proof.}
+Every two-tree of order at least four has two nonadjacent vertices of
+degree two. This follows by induction, since attaching a vertex to an
+edge leaves at least one of the previous two untouched. Such a vertex
+has adjacent neighbors and can be deleted leaving a two-tree. Indeed,
+it was either added and never used later, or part of the initial
+triangle and never used later, in which case the first added vertex
+can replace it in the initial triangle.
+
+Put $D=\sum_v(4-d_v)^2$. Since $\sum_v(4-d_v)=6$, two degree-two
+vertices already account for eight units of $D$ and leave a sum of
+deficits two. Thus $D\ge10$, with equality only for degrees
+$2,2,3,3,4,\ldots,4$. This sequence forces $P_n^2$ by induction from
+$n=4$. Delete a degree-two vertex. Its neighbors have degrees at least
+three, since adjacent degree-two vertices are impossible after the
+first attachment. Both cannot have degree four since then the smaller
+two-tree has only one vertex of degree two. Both cannot have degree
+three since in the smaller graph they would be adjacent vertices of
+degree two. Thus the new sequence is of the same form. Reattaching
+along a degree-two to degree-three edge extends the path square, by
+inspection at either end, including the case of order four.
+
+Otherwise $D\ge12$ by parity, so
+\[
+ \SO(G)\ge \frac{\sum_v d_v^2}{\sqrt2}
+ =\frac{16n-48+D}{\sqrt2}\ge (8n-18)\sqrt2 .
+\]
+This exceeds the claimed value since $26\sqrt2>2\sqrt{13}+4\sqrt5+20$
+(use $\sqrt2>1.414$, $\sqrt{13}<3.606$, $\sqrt5<2.237$).
+The path square has two edges each of degree types $(2,3),(2,4)$,
+four of type $(3,4)$ and $2n-11$ of type $(4,4)$, giving the formula.
+\finish
+
+\newpage
+\result{Theorem 2A (the first failure of the maximizing structure).}
+Among two-trees, $P_n^2$ uniquely maximizes the coindex for
+$3\le n\le17$, up to isomorphism. For every $n\ge18$ it fails to
+maximize the coindex. At $n=18$ the graph $W$ below is a maximizer,
+and every maximizer has four vertices of degree two, two of degree
+three, eight of degree four and four of degree five.
+The claims of optimality through order 18 use a finite computation.
+The counterexamples themselves admit direct proofs.
+
+\result{The order-18 construction.}
+Start with $P_9^2$ and add the following vertices in order. Each
+column specifies the edge on which to attach the new vertex.
+\[
+\begin{array}{c|ccccccccc}
+v&10&11&12&13&14&15&16&17&18\\ \hline
+a&7&9&10&11&8&8&14&14&15\\
+b&9&10&11&12&9&14&15&16&16
+\end{array}
+\]
+Every indicated edge is present when used. In the resulting graph
+$W$, the degree classes in increasing order are
+\[
+ \{1,13,17,18\},\quad\{2,12\},\quad
+ \{3,4,5,6,10,11,15,16\},\quad\{7,8,9,14\}.
+\]
+Counting the pairs from these classes and subtracting the edges gives
+the following table, indexed by $s=d_u^2+d_v^2$.
+\[
+\begin{array}{c|rrrrrrrrrr}
+s&8&13&18&20&25&29&32&34&41&50\\ \hline
+\text{Edges of }W&0&2&0&5&4&1&7&0&9&5\\
+\text{Nonedges of }W&6&6&1&27&12&15&21&8&23&1\\
+\text{Nonedges of }P_{18}^2&1&2&1&26&24&0&66&0&0&0
+\end{array}
+\]
+Consequently
+\begin{align*}
+\CO(W)-\CO(P_{18}^2)
+ &=5\sqrt8+4\sqrt{13}+\sqrt{20}+15\sqrt{29}
+    +8\sqrt{34}\\
+ &\quad+23\sqrt{41}+\sqrt{50}-45\sqrt{32}-60
+ > 0.246 .
+\end{align*}
+For a short integer check, replace the seven positive radicals in
+order by the lower bounds
+\[
+10^{-6}(2828427,\ 3605551,\ 4472135,\ 5385164,\
+5830951,\ 6403124,\ 7071067)
+\]
+and $\sqrt{32}$ by $5.6568543$ from above. These bounds follow by
+squaring. This proves the strict comparison independently of the
+search for an optimal graph.
+
+\result{Formal verification.}
+In \texttt{Kernel.lean}, \texttt{Sombor.counterexample18} uses
+increasing pairs for edges. Starting at $(1,2)$, Lean checks the
+attachment history and computes the degrees and nonedge sums
+from the resulting edge list and the distance definition of the
+path square. The table of nonedge counts is verified by sorting
+the squared weights and proving that sorting preserves the sum.
+The result is a strict inequality of real numbers.
+
+\newpage
+\result{A one-vertex counterexample for every $n\ge19$.}
+For a simple modification of the proposed graph, take $P_{n-1}^2$ on vertices $1,\ldots,n-1$ in path order.
+There are two ways to complete the graph:
+\begin{itemize}
+\item Attach $n$ to $\{1,2\}$ to obtain a copy of $P_n^2$.
+\item Attach $n$ to $\{2,4\}$ to obtain $G_n$.
+\end{itemize}
+Both pairs are edges of the original graph, so both completions are
+two-trees. Only one edge changes between the two completions.
+
+In $G_n$ the vertices of degree two are $1,n-1,n$, the vertex of
+degree three is $n-2$, and the vertex of degree five is $4$. All
+others have degree four. The following table counts edges by the
+unordered degrees of their endpoints:
+\[
+\begin{array}{c|rrrrrr}
+ & (2,3)&(2,4)&(2,5)&(3,4)&(4,4)&(4,5)\\ \hline
+ P_n^2 &2&2&0&4&2n-11&0\\
+ G_n &1&4&1&2&2n-15&4
+\end{array}
+\]
+For example, the neighbors of vertex $4$ in $G_n$ are $2,3,5,6,n$.
+The first four have degree four and the last has degree two. Counting
+the edges at the other exceptional vertices gives all columns except
+$(4,4)$, which follows by subtraction from $2n-3$.
+
+To get the nonedge counts, write $N_i$ for the number of vertices of
+degree $i$. Subtract each edge count from $N_iN_j$ for $i\ne j$ and
+from $\binom{N_i}2$ for $i=j$. Grouping by $s=i^2+j^2$, the changes
+in nonedge multiplicity, in the order $G_n$ minus $P_n^2$, are
+\[
+\begin{array}{c|rrrrrrrr}
+s&8&18&20&25&29&32&34&41\\ \hline
+\Delta N_s&2&-1&n-9&5-n&2&9-n&1&n-9 .
+\end{array}
+\]
+All unlisted changes vanish. Thus
+\begin{align*}
+ \CO(G_n)-\CO(P_n^2)
+ &=(n-9)(\sqrt{20}+\sqrt{41}-\sqrt{32}-5)\\
+ &\quad+2\sqrt{29}+2\sqrt8+\sqrt{34}-\sqrt{18}-20.
+\end{align*}
+The slope is greater than $0.218$, by the lower bounds $4.472,6.403$
+and the upper bound $5.657$ on the three radicals. Bounding the
+four remaining radicals respectively below by $5.385,2.828,5.830$
+and above by $4.243$ gives a difference greater than $0.193$ at
+$n=19$. All these comparisons follow by squaring. In particular,
+$G_{19}$ already contradicts the proposed maximum. \finish
+
+\newpage
+\result{Finite verification of Theorem 2A.}
+The graphs on three and four vertices are unique. At order five all
+attachments to the four-vertex graph are equivalent to one of two
+choices. Attaching to the edge between the degree-three vertices gives
+three nonedges of type $(2,2)$. The other choice gives the path
+square with nonedge weights $\sqrt8,\sqrt{13},\sqrt{13}$.
+
+For $6\le n\le18$ the full calculation is in \texttt{threshold.py}.
+Use $P_n^2$ as the reference through 17 and $W$ at 18. List all
+nonincreasing degree lists with entries from $2$ to $n-1$, sum $4n-6$
+and at least two twos. Omit the path-square list by Theorem~2 and the
+strict comparison at 18. For each list, the sum over all pairs is
+fixed. Discard the list if subtracting $\sum d_v^2/\sqrt2$ from this
+sum gives a certified strict upper bound below the reference coindex.
+For $n=6,\ldots,18$ the numbers of remaining lists are respectively
+\[
+1,\ 1,\ 1,\ 2,\ 2,\ 3,\ 3,\ 6,\ 11,\ 28,\ 60,\ 142,\ 279.
+\]
+
+Root a two-tree at any specified edge. Indeed one can repeatedly
+delete a degree-two vertex outside that edge by the argument in
+Theorem~2, and then reverse the deletions. On a base edge of final
+endpoint degrees $x,y$, record the numbers $i,j$ of added neighbors
+of the endpoints, the number $s$ of new vertices, and the multiset
+of their final degrees. Minimize the sum of edge weights excluding
+the base edge. The empty collection has $i=j=s=0$ and cost zero.
+
+A collection is an unordered union of branches attached directly to
+the base edge. Combine them by adding the counts, multisets and costs.
+For one branch with first vertex of degree $z$, create the two edges
+of types $(x,z),(y,z)$ and choose collections on them with counts
+$(i-1,a)$ and $(j-1,b)$, respectively, where $a+b=z-2$. Their orders
+sum to $s-1$. Add $z$ to the combined multiset and charge the two
+created edges. This exhausts the possibilities because each subsequent
+attachment uses exactly one earlier edge. Conversely these independent
+choices always glue along the stated edges. For the final lookup take
+$x=2$, try every possible neighbor degree $y$, use $(i,j)=(1,y-1)$,
+$s=n-2$, and restore the base edge.
+
+\smallskip
+\noindent\textit{Exact comparisons.}
+Each weight is rounded down in units of $10^{-12}$
+by integer square root. For sums of at most 33 edges differing by at
+most 33 units the program requires exact equality of the squarefree
+radical coefficients. The same equality check is required whenever
+the final upper bound fails to exclude a tie. The coefficient vector
+uses base 2048, safe since even over all pairs the sum of coefficients
+is at most $(n-1)(4n-6)\le1122$. Degree multiplicities use base 32.
+A local sum contains at most 32 edges with degrees at most 17, also safe. The only surviving list is the one stated for $n=18$.
+This establishes the optimal value without asserting uniqueness
+of $W$ up to isomorphism. \finish
+
+\newpage
+\heading{The sharp quadratic inequality}
+
+For positive real numbers $x_i$ indexed by a finite nonempty set, put
+$m=\sum x_i$, $A=\sum x_i^2$, $\alpha=A/m$, and
+\[
+  F=\frac12\sum_{i,j}
+   \left(\sqrt2(x_i+x_j)-\sqrt{x_i^2+x_j^2}\right).
+\]
+Here the sum runs over all ordered pairs including the diagonal.
+
+\result{Lemma 3.}
+One has $F\ge m^3/(\sqrt2 A)$, with equality only for a constant list.
+More precisely,
+\begin{equation}\label{stab}
+ F-\frac{m^3}{\sqrt2 A}\ \ge\
+ \frac{\sqrt2\,m}{4\alpha^2}
+ \sum_i\frac{x_i(x_i-\alpha)^2}{x_i+\alpha}.
+\end{equation}
+
+\noindent\emph{Proof.}
+The elementary inequality $x+y\le\sqrt{2(x^2+y^2)}$ yields
+\[
+ \sqrt2(x+y)-\sqrt{x^2+y^2}
+ \ \ge\ \sqrt2(x+y)-\frac{\sqrt2(x^2+y^2)}{x+y}
+ =\frac{2\sqrt2\,xy}{x+y}.
+\]
+Let $X,Y$ be independent samples taking the value $x_i$ on outcome
+$i$ with probability $x_i/m$. Thus $\EE X=\EE Y=\alpha$. Applying the
+pointwise bound and then Jensen's inequality first to $Y$ gives
+\[
+ F\ge \sqrt2\,m^2\,\EE\frac1{X+Y}
+ \ge \sqrt2\,m^2\,\EE\frac1{X+\alpha}.
+\]
+In the last expectation use the exact identity
+\[
+ \frac1{x+\alpha}=\frac1{2\alpha}
+     -\frac{x-\alpha}{4\alpha^2}
+     +\frac{(x-\alpha)^2}{4\alpha^2(x+\alpha)}.
+\]
+This proves \eqref{stab} and the equality assertion. \finish
+
+\heading{From the graph to the quadratic inequality}
+
+In a $k$-tree, $\sum d_v=2kn-k(k+1)$ and $d_v\ge k$. Put
+\[
+ x_v=d_v-k,\quad M=\sum x_v=k(n-k-1),\quad
+ B=\sqrt2\,k\binom n2+(n-1)M,
+\]
+\[
+ L(x,y)=\sqrt2\,k+x+y-\sqrt{(k+x)^2+(k+y)^2}.
+\]
+The loss $L$ is nonnegative and nondecreasing in either argument on
+the nonnegative quadrant, by the triangle inequality. We have
+\begin{equation}\label{total}
+ B-\CO(G)=\SO(G)+\sum_{u<v}L(x_u,x_v).
+\end{equation}
+Orient edges towards the earlier vertex in a construction order.
+The indegree of $v$ is at least $x_v$. Charging each edge the degree
+of its earlier endpoint, and bounding the norm above by the sum of
+both degrees, gives
+\[
+ \sum_v x_v^2\le\SO(G)\le\sum_v d_v^2=\sum_v x_v^2+O_k(n).
+\]
+\newpage
+Take a small constant $\varepsilon>0$ depending only on $k$. Write
+$H=\{v:x_v\ge\varepsilon\sqrt M\}$, $h=|H|$, $m=\sum_{H}x_v$,
+$A=\sum_H x_v^2$, and $g=|H_+\setminus H|$. We work with $n$
+sufficiently large, so $h\le\sqrt M/\varepsilon=o(n)$.
+
+For the $h(n-h)$ pairs between $H$ and its complement we use
+\[
+ L(x,y)\ge L(x,0)=(\sqrt2-1)k-
+ \frac{k^2}{\sqrt{(k+x)^2+k^2}+k+x}
+ \quad(x\ge\varepsilon\sqrt M).
+\]
+Their total is at least $(\sqrt2-1)hm-O_{k,\varepsilon}(n)$.
+Indeed the fraction contributes $O_{k,\varepsilon}(n)$ in total,
+$kh^2=O_{k,\varepsilon}(n)$ and $kn\ge m$.
+Within $H$, the triangle inequality gives
+$L(x,y)\ge x+y-\sqrt{x^2+y^2}$. Combining the two estimates gives
+at least $F-O_{k,\varepsilon}(n)$ for the pairs meeting $H$, with
+$F$ as in Lemma~3 for the list on $H$. To see this, add the diagonal
+to the second estimate at a cost $(1-1/\sqrt2)m$, and note that
+$\frac12\sum_{i,j\in H}(x_i+x_j)=hm$.
+
+Outside $H$ there are at least $g(n-h-1)/2$ pairs with a positive
+entry. Each contributes at least $\ell=L(1,0)>0$ since excess degrees
+are integers. These pairs contribute at least $cng$, where $c=\ell/4$.
+By \eqref{total} and Lemma~3,
+\begin{align}
+ B-\CO(G)&\ge A+F+cng-O_{k,\varepsilon}(n) \label{loss}\\
+ &\ge 2^{3/4}m^{3/2}+cng-O_{k,\varepsilon}(n). \notag
+\end{align}
+The last line uses $A+m^3/(\sqrt2 A)\ge2^{3/4}m^{3/2}$ for $m>0$,
+and is immediate with $A=F=0$ for empty $H$. Since
+\[
+ M^{3/2}-m^{3/2}\le\tfrac32\sqrt M(M-m)
+ \le\tfrac32\,\varepsilon M g,
+\]
+fix $\varepsilon$ small enough that $2^{3/4}(3/2)\varepsilon k\le c/2$.
+We conclude
+\begin{equation}\label{final}
+ B-\CO(G)\ge 2^{3/4}M^{3/2}+\tfrac c2 ng-O_k(n).
+\end{equation}
+Now $B=(1+1/\sqrt2)kn^2+O_k(n)$ and $M=kn-O_k(1)$, proving
+the upper estimate in Theorem~1.
+
+\result{Remark.}
+The upper bound only uses minimum degree at least $k$, an ordering
+with at most $k$ earlier neighbors per vertex and the total excess
+$M$. In particular the edge estimate requires no detailed description
+of the $k$-cliques of $G$.
+
+\newpage
+\heading{Matching construction and stability}
+
+Choose $h$ to be the nearest multiple of $k$ to $2^{1/4}\sqrt M$,
+breaking ties arbitrarily. Start with the $k$th power of a path on
+$h$ vertices and partition the vertices in path order into $h/k$
+consecutive $k$-cliques. Distribute the other $n-h$ vertices among
+these cliques as evenly as possible, each joined only to the vertices
+of its assigned clique. The resulting graph is a $k$-tree.
+Each original vertex has $x_v=M/h+O_k(1)$ and the others have
+$x_v=0$.
+
+The edge contribution in \eqref{total} is $M^2/h+O_k(n)$.
+The cross pairs contribute $(\sqrt2-1)Mh+O_k(n)$ by the displayed
+formula for $L(x,0)$. The pairs inside the initial path power each
+contribute $(2-\sqrt2)M/h+O_k(1)$, by direct substitution and the
+triangle inequality. The remaining pairs contribute zero. Thus
+\[
+ B-\CO(G)=\frac{M^2}{h}+\frac{Mh}{\sqrt2}+O_k(n)
+ =2^{3/4}M^{3/2}+O_k(n).
+\]
+This proves the asymptotic formula.
+
+Suppose now that $G$ is within $Cn$ of the maximum. Constants
+in the following estimates may depend on $k,C$. By \eqref{final},
+$g=O(1)$, hence $m=M-O(\sqrt n)$. From \eqref{loss},
+\[
+ 0\le \frac{(A-2^{-1/4}m^{3/2})^2}{A}
+     +\left(F-\frac{m^3}{\sqrt2 A}\right)
+   = A+F-2^{3/4}m^{3/2}=O(n).
+\]
+Both summands are nonnegative, so $A=O(n^{3/2})$ and
+$\alpha=A/m=\rootm+O(n^{1/4})$.
+In \eqref{stab}, $m/\alpha^2$ and $x_v/(x_v+\alpha)$ on $H$ are
+bounded below by positive constants. Hence
+$\sum_H(x_v-\alpha)^2=O(n)$. Since $h=O(\sqrt n)$ and $g=O(1)$,
+we obtain the second estimate of Theorem~1, including the $g$ omitted
+vertices and replacing $M$ by $kn$. Summing the deviations by
+Cauchy--Schwarz gives $M=|H_+|2^{-1/4}\sqrt{kn}+O(n^{3/4})$.
+This proves the assertion about $|H_+|$. \finish
+
+\newpage
+\heading{General norms and the sharp second term}
+
+Fix $2\le p<\infty$. Replace the Euclidean norm by
+$N_p(x,y)=(x^p+y^p)^{1/p}$ and denote the new coindex by $\CO_p$.
+Write $b=2^{1/p}$ and, for $x,y>0$, define
+\[
+ K_p(x,y)=\frac{b(x+y)-N_p(x,y)}{xy},\qquad
+ J_p(\nu)=\tfrac12\iint K_p(x,y)\,d\nu(x)\,d\nu(y).
+\]
+Let $j_p$ be the infimum of $J_p$ over probability measures on
+$(0,\infty)$ of mean one.
+
+\result{Theorem 4.}
+The infimum is attained by a measure of finite support and
+\[
+ \max_G\CO_p(G)=(1+b/2)kn^2-2\sqrt{j_p}\,(kn)^{3/2}+O_{k,p}(n).
+\]
+There is an absolute $p_*$ with $4.704<p_*<4.705$ such that
+$j_p=b/2$ for $2\le p\le p_*$ and $j_p<b/2$ for $p>p_*$.
+
+\result{Existence and finite support.}
+We have
+\[
+ (b-1)(1/x+1/y)\le K_p(x,y)\le b(1/x+1/y).
+\]
+Thus $b-1\le j_p\le b/2$ by Jensen and the unit mass at one.
+A minimizing sequence is tight at both ends by the bounds on the
+first and inverse first moments. Take a weakly convergent subsequence.
+Its limit has mean $0<s\le1$ and energy at most $j_p$ by lower
+semicontinuity, using weak convergence of the product measures and
+truncation of the nonnegative integrands. Dilating the variable by
+$1/s$ multiplies the energy by $s$ by homogeneity. Thus $s=1$, and
+the limit $\nu$ is a minimizer.
+
+Put $U(x)=\int K_p(x,y)\,d\nu(y)$. Mix $\nu$ with mass $\eta$ at $x$,
+giving $(1-\eta)\nu+\eta\delta_x$, then divide the variable by its
+new mean $1+\eta(x-1)$. The right derivative of energy at $\eta=0$
+is nonnegative, giving
+\begin{equation}\label{potential}
+ U(x)\ge j_p(3-x).
+\end{equation}
+Equality holds almost surely by integration. The lower bound on
+$K_p$ therefore places the support in $[(b-1)/(3j_p),3]$.
+On $(0,\infty)$ the function $U$ is real analytic. Indeed, around each
+positive $x$ the powers admit holomorphic branches on a common small
+disc for all $y$ in this compact support, with bounded integrands.
+The difference in \eqref{potential} is strictly positive for $x>3$.
+Its zeros on the compact interval are consequently finite, proving
+the assertion about support.
+
+\newpage
+\result{Passage between measures and graphs.}
+For a nonempty list of positive excesses $x_i$ use $m,A,\alpha$ as
+in Section~3 and set
+\[
+ F_p=\tfrac12\sum_{i,j}\big[b(x_i+x_j)-N_p(x_i,x_j)\big],\qquad
+ \mu=\sum_i\frac{x_i}{m}\delta_{x_i/\alpha}.
+\]
+This probability measure has mean one and
+$J_p(\mu)=AF_p/m^3$. In particular
+\[
+ A+F_p\ge 2\sqrt{j_p}\,m^{3/2}.
+\]
+Use $B_p=bk\binom n2+(n-1)M$ and
+$L_p(x,y)=bk+x+y-N_p(x+k,y+k)$. The proof in Section~4 carries
+over with $F_p$. In detail, the edge estimate follows from
+$\max(x,y)\le N_p(x,y)\le x+y$. The loss is monotone in each
+variable, $L_p(1,0)>0$ by strict convexity of the norm ball, and
+\[
+ L_p(x,0)=(b-1)k+O_{k,p}(x^{1-p})
+\]
+by concavity of $t^{1/p}$. The error is $O_{k,p}(1/x)$ for $x\ge1$,
+so the cross pairs contribute at least $(b-1)hm-O_{k,p,\varepsilon}(n)$.
+Within $H$ use $L_p(x,y)\ge x+y-N_p(x,y)$ and restore the diagonal at
+cost $(1-b/2)m$. Hence
+\[
+ B_p-\CO_p(G)\ge A+F_p+cng-O_{k,p,\varepsilon}(n)
+ \ge 2\sqrt{j_p}\,M^{3/2}-O_{k,p}(n)
+\]
+for $c=L_p(1,0)/4$ and a sufficiently small fixed $\varepsilon$,
+using the same bound on $M^{3/2}-m^{3/2}$ as before. As before, an
+empty list contributes zero.
+
+For the converse take a minimizing measure
+$\nu=\sum_{r=1}^q a_r\delta_{u_r}$. Choose $h_r$ to be a nearest
+multiple of $k$ to $a_r\sqrt{M/j_p}/u_r$ and set $h=\sum h_r$.
+Use the construction of Section~5 with $h$ original vertices. Divide
+the cliques into groups of $h_r/k$ cliques. Give group $r$ a total of
+$a_r(n-h)+O_p(1)$ additional vertices, rounding to preserve the sum,
+distributed evenly up to one per clique. Then each original vertex
+in group $r$ has excess $u_r\sqrt{Mj_p}+O_{k,p}(1)$, and all other
+vertices have excess zero.
+
+The edge term is $\sum_r h_r u_r^2 Mj_p+O_{k,p}(n)
+=\sqrt{j_p}\,M^{3/2}+O_{k,p}(n)$. For the pairs the cross estimate
+is now an equality up to $O_{k,p}(n)$, and within the original
+vertices replacing $L_p$ by $x+y-N_p(x,y)$ costs $O_k(1)$ per pair.
+Thus their combined contribution is
+\[
+ F_p+O_{k,p}(n)
+ = \frac{M^{3/2}}{\sqrt{j_p}}J_p(\nu)+O_{k,p}(n).
+\]
+The last equality substitutes the displayed group sizes and excesses:
+bounded errors in the excesses cost $O(1)$ per pair, and rounding the
+sizes affects $O(\sqrt n)$ pairs of weight $O(\sqrt n)$.
+This proves the asymptotic formula.
+
+\newpage
+\result{The critical exponent.}
+For a signed measure $\sigma$ of mass zero with
+$\int x^{-1}\,d|\sigma|(x)<\infty$, one has
+\begin{equation}\label{positive}
+ \iint K_p(x,y)\,d\sigma(x)d\sigma(y)\ge0 .
+\end{equation}
+Indeed $(b-1)(1/x+1/y)$ integrates to zero. For the remaining
+kernel, put $q=1/p$ and take the positive constant $c_q$ normalizing
+$t^q=c_q\int_0^\infty(1-e^{-st})s^{-1-q}\,ds$, by scaling.
+Then
+\[
+ \frac{x+y-N_p(x,y)}{xy}
+ =c_q\int_0^\infty
+ \frac{1-e^{-s x^p}}x\frac{1-e^{-s y^p}}y\,\frac{ds}{s^{1+q}} .
+\]
+Integration gives a nonnegative integral of squares. Absolute
+integrability follows from the kernel bound applied to $|\sigma|$.
+
+Consequently the potential condition \eqref{potential}, with the
+candidate's own energy in place of $j_p$, is also sufficient. Expand
+the energy about the candidate. The linear term is nonnegative by
+the condition and the mass and mean constraints, and the quadratic
+term by \eqref{positive}. For the unit mass at one this says precisely
+\[
+ j_p=b/2\quad\Longleftrightarrow\quad
+  g_p(x):=w(x)-u_p(x)\ge0\quad(x>0),
+\]
+where
+\[
+ w(x)=1+x(x-1)/2,\qquad u_p(x)=\left(\frac{1+x^p}2\right)^{1/p}.
+\]
+Since $g_p(x)-xg_p(1/x)=(x-1)^3/(2x)$, only $0<x<1$ matters.
+The power mean $u_p(x)$ is strictly increasing in $p$ there. Hence
+the set of exponents with equality is closed and downward closed
+in $[2,\infty)$.
+
+We give rational checks of the transition. At $p=4.704$, direct
+bounds give $g_p(0.713)>6\cdot10^{-6}$ and
+$g'_p(0.713)<0<g'_p(0.714)$. Also $g_p(1)=g'_p(1)=0$ and
+\[
+ g''_p(x)=1-(p-1)u_p(x)x^{p-2}/(1+x^p)^2.
+\]
+The subtracted term increases then decreases, as its logarithmic
+derivative has the sign of $(p-2)-(p+1)x^p$. Thus $g'_p$ has at most
+three distinct zeros, including $1$. It is negative just left of $1$
+since $g''_p(1)=(5-p)/4>0$. There is therefore only one interior local
+minimum, at some $z\in(0.713,0.714)$. Since $g''_p\le1$, we have
+$g_p(z)\ge g_p(0.713)-10^{-6}/2>0$. The same strict tests persist
+for slightly larger $p$ by continuity. For $p=4.705$ one has
+$g_p(0.713)<-2\cdot10^{-6}$. This proves the stated strict bounds
+on $p_*$. \finish
+
+\newpage
+\result{Arithmetic for the critical exponent.}
+The bounds used above can be verified using integers. For each row
+write $r=x^p$, $u=u_p(x)$, and $p=i/j$ in lowest terms. The integers
+$A,B$ give the intervals $A<10^8r<A+1$ and $B<10^8u<B+3$.
+\[
+\begin{array}{cccc}
+p&x&A&B\\ \hline
+588/125&713/1000&20367285&89767766\\
+588/125&714/1000&20502007&89789115\\
+941/200&713/1000&20360396&89768733
+\end{array}
+\]
+Raise the endpoints to powers $j$ and $i$, respectively, comparing
+with $x^i$ and $((1+r)/2)^j$ using the bounds for $r$. Substitute
+in $g_p=w-u$ and $g'_p=x-1/2-ur/[x(1+r)]$, noting monotonicity of
+$r/(1+r)$. The script \texttt{check.py} implements these rational
+comparisons.
+
+\heading{Behavior at large exponents}
+
+The optimizing distribution can have many distinct values. We give
+a quantitative form of this observation. Let $\nu_p$ be any minimizer
+and $F_p^*(t)=\nu_p((0,t])$ its distribution function. Then as $p\to\infty$
+\[
+ j_p\to4/9,\qquad
+ F_p^*(t)\to D(t):=\min(4t^2/9,1)\quad(t>0),
+ \qquad
+ |\operatorname{supp}\nu_p|\ge (1/12-o(1))p\log p .
+\]
+
+\noindent\emph{Proof.}
+For positive $x,y$ we have
+\[
+ \frac1{\max(x,y)}\le K_p(x,y)
+ \le\frac1{\max(x,y)}+(b-1)(1/x+1/y),
+\]
+by $\max(x,y)\le N_p(x,y)\le b\max(x,y)$.
+The first kernel has energy
+$J_\infty(F)=\frac12\int_0^\infty F(t)^2\,dt/t^2$
+for any distribution function $F$, by integration of the tail of
+$t^{-2}$. The law with distribution $D$ has mean one, inverse first
+moment $4/3$ and energy $4/9$. For any mean-one law,
+$\int_0^\infty(F-D)\,dt=0$, so
+\[
+ J_\infty(F)-4/9
+ \ge\tfrac12\int_0^\infty (F-D)^2\,dt/t^2 .
+\]
+Indeed the remaining term is $\int (D/t^2-4/9)(F-D)\,dt\ge0$.
+Consequently $4/9\le j_p\le4/9+4(b-1)/3$, and
+$\int_0^\infty(F_p^*-D)^2\,dt/t^2=O(1/p)$. Monotonicity and continuity
+of $D$ imply the asserted pointwise convergence.
+
+\newpage
+To bound the number of atoms, put $T(x)=xU(x)$. At a support point
+$x$, \eqref{potential} gives $T''(x)\ge-2j_p$ by tangency. But
+\[
+ T(x)=\int \big[b(1+x/y)-N_p(x/y,1)\big]\,d\nu_p(y).
+\]
+The second derivative of $N_p(t,1)$ is nonnegative, with value
+$b(p-1)/4$ at $t=1$. Thus an atom of mass $a_x$ satisfies
+$a_x b(p-1)/(4x^2)\le 2j_p$, and hence
+\[
+ |\operatorname{supp}\nu_p|
+ \ge \frac{b(p-1)}{8j_p}\int x^{-2}\,d\nu_p(x).
+\]
+For $\delta=p^{-1/3}$, the last integral is at least
+\[
+ 2\int_\delta^1 F_p^*(x)\,\frac{dx}{x^3}
+ \ge \frac89\log(1/\delta)-O\big((p\delta^3)^{-1/2}\big)
+ =\frac8{27}\log p-O(1).
+\]
+Here we inserted $D$ and applied Cauchy--Schwarz with the preceding
+weighted square bound. This proves the support estimate. \finish
+\smallskip
+\noindent{\small\color{quiet}
+\textbf{Verification and disclosure.}
+\texttt{Kernel.lean} verifies the pointwise inequality and the sharp
+bound $AF\ge m^3/\sqrt2$ in Lemma~3, and the strict numerical inequalities for the three
+counterexample constructions. It also checks the order-18 graph and both nonedge sums. The remaining graph counts, analytic arguments
+and asymptotic estimates are written proofs. The optimality calculation
+through order 18 uses the separate Python program described in Section~2.
+OpenAI ChatGPT/Codex assisted in the research, writing and verification.
+This draft has not been peer reviewed.}
+
+\begin{thebibliography}{9}\small
+\bibitem{D}
+Z. Du, L. You, H. Liu and Y. Huang,
+\emph{The Sombor index and coindex of two-trees},
+AIMS Math. \textbf{8} (2023), 18982--18994.
+\href{https://doi.org/10.3934/math.2023967}{doi:10.3934/math.2023967}.
+\end{thebibliography}
+\end{document}

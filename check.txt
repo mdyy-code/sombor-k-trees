@@ -1,0 +1,12 @@
+n=6, histories=105, index ties=24, strict coindex improvements=0
+n=7, histories=945, index ties=48, strict coindex improvements=0
+n=8, histories=10395, index ties=96, strict coindex improvements=0
+n=9, histories=135135, index ties=192, strict coindex improvements=0
+t=20, n=440, coindex improvement exceeds 73440
+t=30, n=960, coindex improvement exceeds 406547
+t=40, n=1680, coindex improvement exceeds 1339149
+t=70, n=5040, coindex improvement exceeds 13208374
+t=100, n=10200, coindex improvement exceeds 56085765
+One-vertex modification: 8 count and radical checks passed.
+Critical exponent: all three rational enclosures passed.
+PASS
