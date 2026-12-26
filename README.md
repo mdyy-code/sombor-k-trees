@@ -1,5 +1,7 @@
 # The Sombor coindex of k-trees
 
+[Prior work and scope of the claims](PRIOR_WORK.md) · Literature update, 27 December 2026
+
 [Paper (PDF)](Sombor.pdf) · [LaTeX source](Sombor.tex) · [Lean proof](Kernel.lean) · [Finite optimization](threshold.py)
 
 Research draft for independent review, 27 December 2026.
